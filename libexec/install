@@ -194,6 +194,7 @@ check_service() {
   local config="$1/config.yaml"
   local project_dir="$1/projects/$2"
   local service="the map of $2/$3"
+  local names
 
   if [[ "$3" == "-" ]]; then
     service="the board of $2"
@@ -214,10 +215,13 @@ check_service() {
   if [[ "$3" == "-" ]]; then
     return 0
   fi
+  # Read every name before grep looks: piped, grep stops at the first
+  # match, yq is killed writing the rest, and pipefail fails the check.
+  names="$("$1/tools/bin/yq" '.repos[].name' \
+    "${project_dir}/.config/repos.yaml")" || names=""
   if [[ ! "$3" =~ ${NAME_PATTERN} ]] \
-    || ! "$1/tools/bin/yq" '.repos[].name' \
-      "${project_dir}/.config/repos.yaml" \
-      | grep --fixed-strings --line-regexp --quiet -- "$3"; then
+    || ! grep --fixed-strings --line-regexp --quiet -- "$3" \
+      <<<"${names}"; then
     err "${config}: repo '$3' is not listed in" \
       "${project_dir}/.config/repos.yaml."
     return 1

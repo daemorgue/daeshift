@@ -339,6 +339,20 @@ setup() {
     "--user restart backlog-demo.service"
 }
 
+@test "install sets up a map for a repo listed before the last of many" {
+  local project="${DAESHIFT_HOME}/local/projects/demo"
+
+  set_up_services "  demo:" "    repos:" "      site: 4747"
+  # Twelve names, so yq is still writing when grep finds "site".
+  {
+    echo "repos:"
+    printf '  - name: "%s"\n' blog site api docs web cli lib app ops iac ui db
+  } > "${project}/.config/repos.yaml"
+  run "${daeshift}" --install <<<"y"
+  assert_equal "${status}" 0
+  assert_contains "${output}" "set up service groma-demo-site.service"
+}
+
 @test "install sets up no service on a machine without systemd or launchd" {
   set_up_services "  demo:" "    board: 4748"
   printf '%s\n' '#!/usr/bin/env bash' 'echo FreeBSD' > "${HOME}/bin/uname"

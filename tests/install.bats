@@ -255,6 +255,15 @@ setup() {
   assert_contains "${output}" "repositories/site does not exist."
 }
 
+@test "install refuses a repos.yaml it cannot read" {
+  set_up_services "  demo:" "    repos:" "      site: 4747"
+  echo "repos: [" > "${DAESHIFT_HOME}/local/projects/demo/.config/repos.yaml"
+  run "${daeshift}" --install <<<"y"
+  assert_equal "${status}" 1
+  assert_contains "${output}" "repos.yaml could not be read."
+  assert_equal "$(ls "${HOME}/.config/systemd/user" 2>/dev/null)" ""
+}
+
 @test "install refuses a unit it did not write" {
   set_up_services "  demo:" "    board: 4748"
   mkdir -p "${HOME}/.config/systemd/user"
@@ -339,14 +348,16 @@ setup() {
     "--user restart backlog-demo.service"
 }
 
-@test "install sets up a map for a repo listed before the last of many" {
+@test "install sets up a map for a repo listed early in a long repos.yaml" {
   local project="${DAESHIFT_HOME}/local/projects/demo"
 
   set_up_services "  demo:" "    repos:" "      site: 4747"
-  # Twelve names, so yq is still writing when grep finds "site".
+  # After "site", more names than a pipe holds (64 KiB), so a grep that
+  # stops at "site" always leaves yq writing to a closed pipe.
   {
     echo "repos:"
-    printf '  - name: "%s"\n' blog site api docs web cli lib app ops iac ui db
+    printf '  - name: "%s"\n' blog site
+    seq -f '  - name: "repo-%g"' 1 5000
   } > "${project}/.config/repos.yaml"
   run "${daeshift}" --install <<<"y"
   assert_equal "${status}" 0

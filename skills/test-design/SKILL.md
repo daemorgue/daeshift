@@ -1,6 +1,6 @@
 ---
 name: test-design
-description: Rules for choosing and writing tests in any language, covering what earns a test, finding cases from partitions and boundaries, the kinds of test that add nothing, planning tests, table-driven tests and judging a suite by mutation testing. Use when planning, writing or reviewing tests, alongside the language's testing skill (such as bash-testing).
+description: Rules for choosing and writing tests in any language, covering what earns a test, finding cases from partitions and boundaries, the kinds of test that add nothing, planning tests, table-driven tests and judging a suite by mutation testing. Use when planning, writing or reviewing tests, alongside the language's testing skill (such as bash-testing). To cut back an existing suite, use test-audit.
 ---
 
 # Test design
@@ -139,6 +139,7 @@ Sort each acceptance criterion before writing anything:
   never to decide which tests are redundant: two tests on the same
   lines can check different things.
 - The count of tests says nothing about protection.
+- To cut back an existing suite, follow the test-audit skill.
 
 ## Bugs
 

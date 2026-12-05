@@ -48,6 +48,12 @@ setup() {
   git commit --quiet --allow-empty --message "[TASK-7.2] Tests: First"
 }
 
+@test "daeshift-commit-prefix allows a colon in the summary" {
+  echo "[TASK-7.2] Hooks: Fix it: twice" > "${message}"
+  run "${check}" --match-branch "${message}"
+  assert_equal "${status}" 0
+}
+
 @test "daeshift-commit-prefix allows a merge commit" {
   touch "$(git rev-parse --git-path MERGE_HEAD)"
   echo "Merge branch 'main'" > "${message}"
@@ -103,6 +109,7 @@ setup() {
   echo "[TASK-7.2] Hooks: " > "${message}"
   run "${check}" "${message}"
   assert_equal "${status}" 1
+  assert_contains "${output}" "<summary>, not: [TASK-7.2] Hooks:"
 }
 
 @test "daeshift-commit-prefix rejects a subject in the old TASK-<id>: form" {

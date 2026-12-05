@@ -121,7 +121,6 @@ main() {
   local ref
   local status
   local subject
-  local task_id
 
   while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -180,25 +179,24 @@ main() {
     fi
     exit 1
   fi
-  task_id="${ref}"
   if [[ "${match_branch}" == "true" ]] \
     && branch="$(find_branch)" \
     && [[ "${branch}" =~ ${BRANCH_TASK} ]] \
-    && [[ "TASK-${BASH_REMATCH[1]}" != "${task_id}" ]]; then
-    err "The subject names ${task_id}, but branch ${branch} is for" \
+    && [[ "TASK-${BASH_REMATCH[1]}" != "${ref}" ]]; then
+    err "The subject names ${ref}, but branch ${branch} is for" \
       "TASK-${BASH_REMATCH[1]}."
     exit 1
   fi
   if [[ "${on_board}" == "true" ]]; then
-    is_on_board "${task_id}"
+    is_on_board "${ref}"
     status=$?
     if [[ "${status}" -eq 2 ]]; then
       err "The board in ${DAESHIFT_PROJECT_ROOT} could not be read, so" \
-        "${task_id} cannot be checked."
+        "${ref} cannot be checked."
       exit 1
     fi
     if [[ "${status}" -eq 1 ]]; then
-      err "The subject names ${task_id}, which is not on the board."
+      err "The subject names ${ref}, which is not on the board."
       exit 1
     fi
   fi

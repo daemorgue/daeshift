@@ -67,8 +67,17 @@ task In Progress and where it stands, and the next task.
   `[TASK-19] Hooks: Check one subject format`. The part names what
   changes and has no colon; the summary is in the imperative. Board
   work outside a task, only in the project repository, uses
-  `[Board] <part>: <summary>`, such as `[Board] Tasks: Add TASK-29`. Report any other commit to the
-  developer as unlinked work when you see it.
+  `[Board] <part>: <summary>`, such as `[Board] Tasks: Add TASK-29`.
+  Report any other commit to the developer as unlinked work when you
+  see it.
+- **Write for a person.** Titles, pull request descriptions, messages
+  to the developer, error messages and READMEs are read by people.
+  Lead with what changes for the reader, in plain words an engineer
+  new to the part knows, and explain a term the first time it
+  matters. Leave out task-internal labels and agent jargon, and show a
+  format by a real example. A commit message or a pull request follows
+  the commit-messages skill: what changes for the reader, why, how to
+  see it, the risk, then the list of changes.
 
 ## How to write to the developer
 

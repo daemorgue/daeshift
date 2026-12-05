@@ -15,7 +15,7 @@ it twice: on GitHub before the merge, and in `git log` after. Read
 
 - The subject has the form `[TASK-<id>] <part>: <summary>`, as in
   `[TASK-19] Hooks: Check one subject format`. Board work outside a
-  task, only in the project repo, uses `[Board] <part>: <summary>`, as
+  task, only in the project repository, uses `[Board] <part>: <summary>`, as
   in `[Board] Tasks: Add TASK-29`. The commit hook rejects any other
   form.
 - The part names what changes, in a word or two a new engineer knows:
@@ -51,12 +51,12 @@ so a reader can skip to the one they need. The template is
 
 - Write for an engineer who is new to the part: plain words, every
   term either common or explained the first time.
-- Show a format by a real example, never by a placeholder in angle
-  brackets: GitHub hides `<anything>` as an HTML tag, so
-  "[TASK-<id>]" shows as "[TASK-]".
+- In a message, show a format by a real example, never by a
+  placeholder in angle brackets: GitHub hides `<anything>` as an HTML
+  tag, so "[TASK-<id>]" shows as "[TASK-]".
 - No headings, bold, code spans or links in Markdown: they show up as
-  literal symbols in `git log`. Quote a command or a value in double
-  quotes when it needs marking.
+  literal symbols in `git log`. Put a command on its own line,
+  indented by four spaces, and quote a short value in double quotes.
 - Say what changed and why, not how. The diff shows how.
 
 ## Never in a message
@@ -67,6 +67,13 @@ so a reader can skip to the one they need. The template is
   "chapter" or a skill's name.
 - Credit to an AI tool, as a `Co-Authored-By` trailer or a "Generated
   with" line. The no-AI-attribution hook rejects it.
+
+## Pull requests
+
+- The title is the subject and the description is the body, written
+  by these rules. Nothing else is posted for the reader: there is no
+  separate review comment, and review findings stay in the task's
+  notes.
 
 ## Commits on a branch
 

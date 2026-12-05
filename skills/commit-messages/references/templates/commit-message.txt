@@ -3,14 +3,17 @@
 After this change, git refuses a commit whose subject doesn't start
 like "[TASK-19] Hooks: Check one subject format": the task in square
 brackets, the part that changes, a colon, then what the commit does.
-A refused commit shows the format.
+When git refuses one, it prints the format to use.
 
 Why: the hook asked for "TASK-19: Fix it", while pull request titles,
 which become the commits on main, used brackets by hand. Main has
 both.
 
-To see it: after updating, run git commit -m "TASK-19: test" in a
-project repo. Git refuses it and prints the format.
+To see it: after updating, run this in a project repository:
+
+    git commit -m "TASK-19: test"
+
+Git refuses it and prints the format.
 
 Risk: old-style commits fail as soon as a machine runs this release,
 including on branches started before it.
@@ -18,4 +21,4 @@ including on branches started before it.
 Changes:
 - Check the bracket form in the commit-prefix hook
 - Use it for a new project's first commit
-- Tell agent sessions to write commits and titles this way
+- Add the format to the instructions daeshift gives coding agents

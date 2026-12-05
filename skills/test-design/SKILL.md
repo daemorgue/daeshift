@@ -13,7 +13,8 @@ skill. Read `references/sources.md` only when asked why a rule exists.
 
 ## What earns a test
 
-Test a behavior when at least one is true:
+These rules pick the behaviors to test; Finding the cases then picks
+the cases within each. Test a behavior when at least one is true:
 
 - It is likely to happen in real use.
 - Its failure would be costly or silent: the wrong repo, an overwritten
@@ -21,17 +22,25 @@ Test a behavior when at least one is true:
 - It guards a decision the developer made, so a later change cannot
   quietly undo it.
 
+A behavior gets no test when any is true:
+
+- The tool it calls already reports the problem clearly.
+- It cannot realistically happen.
+
 ## Finding the cases
 
 Derive cases from what the behavior promises (the specification, the
 contract, the wiki page), not from the code's lines.
 
 1. **Split the inputs into partitions:** groups the specification
-   treats the same way. Each partition, valid or invalid, gets one
-   case. A second case from the same partition finds nothing new.
-2. **Add the boundaries:** the values at each edge of a partition, such
-   as the shortest and longest name allowed, and the first one past
-   each.
+   treats the same way. For a behavior that earns a test, each
+   partition gets one case, the invalid ones included: rejecting what
+   is wrong is behavior too. A second case from the same partition
+   finds nothing new.
+2. **Add the boundaries** where a partition has an order: the last
+   value inside each edge and the first one past it, such as the
+   longest name allowed and one character longer. A partition with no
+   order, such as a kind of table, has no boundaries.
 3. **Stop there.** More cases need a reason the partitions missed.
 
 Several partitions often run through the same line of code, such as
@@ -59,8 +68,10 @@ Do not write these, and remove them when found:
   string checked for change after a call.
 - **Tests the language or a library:** that a dictionary stores a key,
   that a dataclass keeps its fields.
-- **Same partition twice:** header levels 1 to 6 as six tests when the
-  code treats them alike. Keep one, plus the boundaries (0 and 7).
+- **Same partition twice:** one extra field and three extra fields as
+  two tests, when the specification rejects both the same way. Keep
+  one. (Header levels 1 to 6 are six partitions, since each gives a
+  different level; they are six rows of one table, not six tests.)
 - **One check copied for every type:** "empty string" or "idempotent"
   written again for each of thirteen element types. Make it one table
   over the types, or test the shared code once.
@@ -121,8 +132,9 @@ Sort each acceptance criterion before writing anything:
 
 - **Mutation testing** is the judge: a tool plants small faults in the
   code, one at a time, and counts the ones the tests catch. A test that
-  catches a fault no other test catches is worth keeping; a test that
-  catches none of its own adds nothing.
+  catches a fault no other test catches is worth keeping. A test that
+  catches only faults other tests also catch adds nothing, unless it
+  guards a decision the developer made: that reason alone keeps it.
 - **Coverage** finds code no test runs. Never use it as a target, and
   never to decide which tests are redundant: two tests on the same
   lines can check different things.

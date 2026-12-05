@@ -57,9 +57,10 @@ runs a specification's numbered examples as data.
   Harmful](https://testing.googleblog.com/2015/01/testing-on-toilet-change-detector-tests.html):
   tests that mirror the implementation break on every refactor.
 - The list's examples come from tired-labs/tiredize (doc-3): 1,143
-  tests for 1,688 statements, grown mostly by one pull request that
-  applied a checklist (edge case, idempotency, state mutation, unicode
-  and others) to every element type to reach 100% coverage.
+  tests for 1,688 statements, whose largest share (429 tests) came
+  from one pull request that applied a checklist (edge case,
+  idempotency, state mutation, unicode and others) to every element
+  type to reach 100% coverage.
 
 ## Planning and writing tests
 
@@ -80,7 +81,9 @@ planned test. Guillermo Rauch, quoted by [Kent C.
 Dodds](https://kentcdodds.com/blog/write-tests): "Write tests. Not too
 many. Mostly integration."
 
-The regression-or-one-time sort is daemorgue's own rule, from
+The two reasons for no test ("already reports the problem clearly",
+"cannot realistically happen") are daemorgue's own, kept from the first
+version. The regression-or-one-time sort is daemorgue's own rule, from
 dotclaude's testing knowledge. The old line "When unsure, it is a
 regression test" was dropped on 2026-12-05: it leaned every doubt
 toward more tests.
@@ -101,6 +104,9 @@ toward more tests.
   and the 96 lost were each caught by one of only 37 of them; the 185
   tests that reach every branch caught 2,559. Tests on the same lines
   check different things, so coverage cannot pick which to keep.
+
+## Why coding agents need these rules
+
 - Generated tests: [Test smells in LLM-Generated Unit
   Tests](https://arxiv.org/abs/2410.10628) (TOSEM 2026) finds them
   "consistently" smelly; Meta's

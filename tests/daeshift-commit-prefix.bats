@@ -45,7 +45,13 @@ setup() {
   message="${HOME}/message"
   git init --quiet --initial-branch=tasks/task-7.2-fix-it "${HOME}/repo"
   cd "${HOME}/repo" || return 1
-  git commit --quiet --allow-empty --message "TASK-7.2: First"
+  git commit --quiet --allow-empty --message "[TASK-7.2] Tests: First"
+}
+
+@test "daeshift-commit-prefix allows a colon in the summary" {
+  echo "[TASK-7.2] Hooks: Fix it: twice" > "${message}"
+  run "${check}" --match-branch "${message}"
+  assert_equal "${status}" 0
 }
 
 @test "daeshift-commit-prefix allows a merge commit" {
@@ -63,24 +69,24 @@ setup() {
   assert_equal "${status}" 0
 }
 
-@test "daeshift-commit-prefix allows Board: with --allow-board" {
-  echo "Board: draft a task" > "${message}"
+@test "daeshift-commit-prefix allows [Board] with --allow-board" {
+  echo "[Board] Tasks: Draft a task" > "${message}"
   run "${check}" --allow-board --on-board "${message}"
   assert_equal "${status}" 0
 }
 
 @test "daeshift-commit-prefix allows the branch's task, past comments" {
-  printf '%s\n' '# Please enter the commit message' 'TASK-7.2: Fix it' \
+  printf '%s\n' '# Please enter the commit message' '[TASK-7.2] Hooks: Fix it' \
     > "${message}"
   run "${check}" --match-branch "${message}"
   assert_equal "${status}" 0
 }
 
 @test "daeshift-commit-prefix checks the subject after fixup! and in a revert" {
-  echo "fixup! TASK-7.2: Fix it" > "${message}"
+  echo "fixup! [TASK-7.2] Hooks: Fix it" > "${message}"
   run "${check}" --match-branch "${message}"
   assert_equal "${status}" 0
-  echo 'Reapply "TASK-7.2: Fix it"' > "${message}"
+  echo 'Reapply "[TASK-7.2] Hooks: Fix it"' > "${message}"
   run "${check}" --match-branch "${message}"
   assert_equal "${status}" 0
   echo "fixup! anything" > "${message}"
@@ -90,49 +96,58 @@ setup() {
 
 @test "daeshift-commit-prefix fails closed when the board cannot be read" {
   touch "${HOME}/board-fails"
-  echo "TASK-7.2: Fix it" > "${message}"
+  echo "[TASK-7.2] Hooks: Fix it" > "${message}"
   run "${check}" --on-board "${message}"
   assert_equal "${status}" 1
   assert_contains "${output}" "could not be read"
 }
 
-@test "daeshift-commit-prefix rejects a subject without TASK-<id>:" {
-  echo "TASK-7.2 done; fix it" > "${message}"
-  run "${check}" --allow-board "${message}"
+@test "daeshift-commit-prefix rejects a part with no summary after it" {
+  echo "[TASK-7.2] Hooks:x" > "${message}"
+  run "${check}" "${message}"
   assert_equal "${status}" 1
-  assert_contains "${output}" \
-    "The subject must start with TASK-<id>: or Board:, not: TASK-7.2 done"
+  echo "[TASK-7.2] Hooks: " > "${message}"
+  run "${check}" "${message}"
+  assert_equal "${status}" 1
+  assert_contains "${output}" "<summary>, not: [TASK-7.2] Hooks:"
 }
 
-@test "daeshift-commit-prefix rejects a task ID with no text after it" {
-  echo "TASK-7.2:x" > "${message}"
+@test "daeshift-commit-prefix rejects a subject in the old TASK-<id>: form" {
+  echo "TASK-7.2: Fix it" > "${message}"
+  run "${check}" --allow-board "${message}"
+  assert_equal "${status}" 1
+  assert_contains "${output}" "must look like [TASK-<id>] <part>: <summary>"
+  assert_contains "${output}" \
+    "or [Board] <part>: <summary>, not: TASK-7.2: Fix it"
+}
+
+@test "daeshift-commit-prefix rejects a subject without a part" {
+  echo "[TASK-7.2] Fix it" > "${message}"
   run "${check}" "${message}"
   assert_equal "${status}" 1
-  echo "TASK-7.2: " > "${message}"
-  run "${check}" "${message}"
-  assert_equal "${status}" 1
+  assert_contains "${output}" "<summary>, not: [TASK-7.2] Fix it"
 }
 
 @test "daeshift-commit-prefix rejects a task not on the board" {
-  echo "TASK-7.3: Fix it" > "${message}"
+  echo "[TASK-7.3] Hooks: Fix it" > "${message}"
   run "${check}" --on-board "${message}"
   assert_equal "${status}" 1
   assert_contains "${output}" "TASK-7.3, which is not on the board."
 }
 
 @test "daeshift-commit-prefix rejects another task than the branch's" {
-  echo "TASK-7.3: Fix it" > "${message}"
+  echo "[TASK-7.3] Hooks: Fix it" > "${message}"
   run "${check}" --match-branch "${message}"
   assert_equal "${status}" 1
   assert_contains "${output}" \
     "names TASK-7.3, but branch tasks/task-7.2-fix-it is for TASK-7.2."
 }
 
-@test "daeshift-commit-prefix rejects Board: without --allow-board" {
-  echo "Board: draft a task" > "${message}"
+@test "daeshift-commit-prefix rejects [Board] without --allow-board" {
+  echo "[Board] Tasks: Draft a task" > "${message}"
   run "${check}" --match-branch "${message}"
   assert_equal "${status}" 1
-  assert_contains "${output}" "must start with TASK-<id>:, not: Board:"
+  assert_contains "${output}" "<part>: <summary>, not: [Board] Tasks:"
 }
 
 @test "daeshift-commit-prefix uses the rebased branch during a rebase" {
@@ -140,7 +155,7 @@ setup() {
   mkdir "$(git rev-parse --git-path rebase-merge)"
   echo "refs/heads/tasks/task-7.2-fix-it" \
     > "$(git rev-parse --git-path rebase-merge/head-name)"
-  echo "TASK-7.3: Fix it" > "${message}"
+  echo "[TASK-7.3] Hooks: Fix it" > "${message}"
   run "${check}" --match-branch "${message}"
   assert_equal "${status}" 1
   assert_contains "${output}" "branch tasks/task-7.2-fix-it is for TASK-7.2"

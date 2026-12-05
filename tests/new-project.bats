@@ -40,7 +40,7 @@ setup() {
   assert_equal "${status}" 0
   assert_equal "$(git -C "${projects}/demo" branch --show-current)" main
   assert_equal "$(git -C "${projects}/demo" log --format=%s)" \
-    "Board: Create the demo project"
+    "[Board] Project: Create the demo project"
   assert_equal "$(git -C "${projects}/demo" ls-files)" \
 "$(printf '%s\n' .config/next-task.expected .config/next-task.jq \
   .config/next-task.test.json .config/pre-commit/_code.yaml \

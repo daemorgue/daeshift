@@ -89,7 +89,7 @@ create_repo() {
   mkdir -p "$1/repositories" || return 1
   touch "$1/repositories/.gitkeep" || return 1
   git -C "$1" add --all || return 1
-  git -C "$1" commit --quiet -m "Board: Create the $2 project"
+  git -C "$1" commit --quiet -m "[Board] Project: Create the $2 project"
 }
 
 main() {

@@ -8,8 +8,6 @@
 set -o nounset
 set -o pipefail
 
-# A subject naming board work outside any task.
-readonly BOARD_SUBJECT='^Board: [^ ]'
 # The task part of a branch name: tasks/task-<n>[.<m>...][-<slug>].
 readonly BRANCH_TASK='^tasks/task-([0-9]+(\.[0-9]+)*)(-|$)'
 # Markers a rebase folds away; the subject after them is checked.
@@ -17,8 +15,10 @@ readonly REBASE_MARKER='^(fixup|squash|amend)! '
 # git revert's subjects, Revert "..." and (since git 2.43) Reapply
 # "..."; the subject inside is checked, unwrapped as often as needed.
 readonly REVERT_SUBJECT='^(Revert|Reapply) "(.*)"$'
-# A subject naming a task: TASK-<n>[.<m>...]: , a space, then text.
-readonly TASK_SUBJECT='^TASK-([0-9]+(\.[0-9]+)*): [^ ]'
+# The one subject format, [<ref>] <part>: <summary>: <ref> is
+# TASK-<n>[.<m>...] or Board, <part> has no ":", and the summary starts
+# with a character other than a space.
+readonly SUBJECT='^\[(TASK-[0-9]+(\.[0-9]+)*|Board)\] [^ :][^:]*: [^ ]'
 
 # Every outside program the check runs. check_dependencies reports each
 # missing one before any work starts.
@@ -118,9 +118,9 @@ is_on_board() {
 
 main() {
   local branch
+  local ref
   local status
   local subject
-  local task_id
 
   while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -162,38 +162,41 @@ main() {
   while [[ "${subject}" =~ ${REVERT_SUBJECT} ]]; do
     subject="${BASH_REMATCH[2]}"
   done
-  if [[ "${allow_board}" == "true" && "${subject}" =~ ${BOARD_SUBJECT} ]]
-  then
+  ref=""
+  if [[ "${subject}" =~ ${SUBJECT} ]]; then
+    ref="${BASH_REMATCH[1]}"
+  fi
+  if [[ "${ref}" == "Board" && "${allow_board}" == "true" ]]; then
     exit 0
   fi
-  if [[ ! "${subject}" =~ ${TASK_SUBJECT} ]]; then
+  if [[ "${ref}" != "TASK-"* ]]; then
     if [[ "${allow_board}" == "true" ]]; then
-      err "The subject must start with TASK-<id>: or Board:, not:" \
-        "${subject}"
+      err "The subject must look like [TASK-<id>] <part>: <summary> or" \
+        "[Board] <part>: <summary>, not: ${subject}"
     else
-      err "The subject must start with TASK-<id>:, not: ${subject}"
+      err "The subject must look like [TASK-<id>] <part>: <summary>," \
+        "not: ${subject}"
     fi
     exit 1
   fi
-  task_id="TASK-${BASH_REMATCH[1]}"
   if [[ "${match_branch}" == "true" ]] \
     && branch="$(find_branch)" \
     && [[ "${branch}" =~ ${BRANCH_TASK} ]] \
-    && [[ "TASK-${BASH_REMATCH[1]}" != "${task_id}" ]]; then
-    err "The subject names ${task_id}, but branch ${branch} is for" \
+    && [[ "TASK-${BASH_REMATCH[1]}" != "${ref}" ]]; then
+    err "The subject names ${ref}, but branch ${branch} is for" \
       "TASK-${BASH_REMATCH[1]}."
     exit 1
   fi
   if [[ "${on_board}" == "true" ]]; then
-    is_on_board "${task_id}"
+    is_on_board "${ref}"
     status=$?
     if [[ "${status}" -eq 2 ]]; then
       err "The board in ${DAESHIFT_PROJECT_ROOT} could not be read, so" \
-        "${task_id} cannot be checked."
+        "${ref} cannot be checked."
       exit 1
     fi
     if [[ "${status}" -eq 1 ]]; then
-      err "The subject names ${task_id}, which is not on the board."
+      err "The subject names ${ref}, which is not on the board."
       exit 1
     fi
   fi
@@ -205,13 +208,17 @@ usage() {
 Usage: daeshift-commit-prefix [OPTIONS] MESSAGE_FILE
 
 DESCRIPTION
-    Reject a commit whose subject does not start with TASK-<id>: and
-    text. The subject after fixup!, squash! or amend!, and inside git
-    revert's Revert "..." or Reapply "...", is checked the same way.
-    Merge commits and a new repo's first commit are exempt.
+    Reject a commit whose subject does not look like
+    [TASK-<id>] <part>: <summary>, such as
+    [TASK-19] Hooks: Check one subject format. The part names what
+    changes and has no colon. The subject after fixup!, squash! or
+    amend!, and inside git revert's Revert "..." or Reapply "...", is
+    checked the same way. Merge commits and a new repo's first commit
+    are exempt.
 
 OPTIONS
-        --allow-board    Also accept a subject starting with Board:
+        --allow-board    Also accept [Board] <part>: <summary>, such
+                         as [Board] Tasks: Add TASK-29
     -h, --help           Display this help message
         --match-branch   Require the branch's task, for a branch named
                          tasks/task-<id>-<slug>

@@ -61,11 +61,14 @@ task In Progress and where it stands, and the next task.
   that ends suddenly loses nothing.
   Commit and push the project repository after each set of changes to
   its board, wiki or maps.
-- **Every commit names its task.** A commit made inside a task starts
-  with `TASK-<id>:`, in the project repository and in code
-  repositories, and so does a pull request's title. Board work outside
-  a task starts with `Board:`. Report any other commit to the developer
-  as unlinked work when you see it.
+- **Every commit names its task.** Every commit subject and pull
+  request title has the form `[TASK-<id>] <part>: <summary>`, in the
+  project repository and in code repositories, such as
+  `[TASK-19] Hooks: Check one subject format`. The part names what
+  changes and has no colon; the summary is in the imperative. Board
+  work outside a task, only in the project repository, uses
+  `[Board] <part>: <summary>`, such as `[Board] Tasks: Add TASK-29`. Report any other commit to the
+  developer as unlinked work when you see it.
 
 ## How to write to the developer
 

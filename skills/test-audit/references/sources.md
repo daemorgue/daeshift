@@ -21,8 +21,9 @@ The steps are the experiment daemorgue ran on tired-labs/tiredize on
 - Skipped tests as a smell: Ignored Test in the
   [testsmells.org](https://testsmells.org/pages/testsmells.html)
   catalog.
-- The coverage tracer note is from running coverage.py on Python 3.15:
-  without `COVERAGE_CORE=ctrace`, 244 of 1,038 tests got a context.
+- The coverage tracer note is from the same run (doc-3): on Python
+  3.15 with coverage.py's default core, 244 of 1,038 tests got a
+  context; with `COVERAGE_CORE=ctrace`, all of them did.
 - pytest's [parametrize
   guide](https://docs.pytest.org/en/stable/how-to/parametrize.html) and
   [strict xfail](https://docs.pytest.org/en/stable/how-to/skipping.html)

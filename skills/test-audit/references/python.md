@@ -6,11 +6,13 @@ it, and install the tools into a virtual environment there.
 
     cp -R path/to/repo /tmp/audit && rm -rf /tmp/audit/.git
     python3 -m venv /tmp/audit-venv
-    /tmp/audit-venv/bin/pip install pytest pytest-cov mutmut
-    /tmp/audit-venv/bin/pip install -r /tmp/audit/requirements.txt
+    source /tmp/audit-venv/bin/activate
+    pip install pytest pytest-cov mutmut
 
-Install the project's own dependencies the way its README says. With
-`PYTHONPATH=/tmp/audit`, tests import the copy without installing it.
+Then install the project's own dependencies the way its README says.
+Every command below runs in that activated environment. With
+`export PYTHONPATH=/tmp/audit`, tests import the copy without
+installing it.
 
 ## Baseline
 
@@ -19,22 +21,37 @@ Install the project's own dependencies the way its README says. With
     pytest -q -p no:cacheprovider -rs
 
 The second command gives the run time, the failures and the skip
-reasons. Count lines with `wc -l` over the test files and the package.
+reasons. Count lines of test code and of the package:
+
+    find tests -name '*.py' | xargs wc -l | tail -1
+    find PACKAGE -name '*.py' | xargs wc -l | tail -1
 
 ## Coverage per test (hint only)
 
-From Python 3.12 coverage.py measures through `sys.monitoring`, which
-records each line only for the first test that runs it. Per-test
-contexts need the older tracer:
+Per-test contexts need coverage.py's C tracer. Its newer
+`sys.monitoring` core, the default on recent Pythons, does not support
+them, and some versions then record each line for only the first test
+that runs it. Ask for the tracer by name:
 
     COVERAGE_CORE=ctrace COVERAGE_FILE=/tmp/audit.cov \
       pytest -q -p no:cacheprovider --cov=PACKAGE --cov-branch \
       --cov-context=test --cov-report=
 
-Read it with `coverage.CoverageData('/tmp/audit.cov')`: for each
-context from `measured_contexts()`, `set_query_contexts()` and
-`arcs(file)` give the branches that test reached. Tests with the same
-set of branches are candidates to compare, not to cut.
+Read it in Python:
+
+    import coverage, re
+    data = coverage.CoverageData("/tmp/audit.cov")
+    data.read()
+    for context in data.measured_contexts():
+        if not context:
+            continue
+        data.set_query_contexts(["^" + re.escape(context) + "$"])
+        branches = {(f, a) for f in data.measured_files()
+                    for a in data.arcs(f) or []}
+
+A context is the test's node ID followed by `|run`. The pattern must be
+escaped, since node IDs hold `[`, `]` and `|`. Tests with the same set
+of branches are candidates to compare, not to cut.
 
 ## Mutation run
 
@@ -52,10 +69,11 @@ Then:
     mutmut run --max-children 8
     mutmut results
 
-`run` prints the counts (caught, missed, timed out); `results` lists the
-missed mutants. To check a cut, add one `"--deselect", "NODE_ID"` pair
-to `pytest_add_cli_args` for each candidate, delete the `mutants`
-folder, and run again in a fresh copy.
+`run` prints its counts as symbols: 🎉 caught, 🙁 missed (survived),
+⏰ timed out, 🫥 no test ran it. `results` lists the missed mutants. To
+check a cut, make a fresh copy of the repo, add one
+`"--deselect", "NODE_ID"` pair to `pytest_add_cli_args` for each
+candidate, and run there.
 
 ## Kill map
 
@@ -65,9 +83,10 @@ mutant switched on. mutmut reads the mutant's name from
 
     cd /tmp/audit/mutants
     MUTANT_UNDER_TEST=NAME PYTHONPATH=. python -m pytest -q \
-      -p no:cacheprovider --tb=no -rf $(cat /tmp/left-out.txt)
+      -p no:cacheprovider --tb=no -rf @/tmp/left-out.txt
 
-Each `FAILED` line names a left-out test that catches that mutant.
+`@/tmp/left-out.txt` (pytest 8.2 or later) reads the node IDs, one per
+line, without the shell splitting them. Each `FAILED` line names a left-out test that catches that mutant.
 First run the same command without `MUTANT_UNDER_TEST`, and drop any
 test that fails then. Keep the fewest tests that catch every lost
 mutant: repeatedly keep the test that catches the most still

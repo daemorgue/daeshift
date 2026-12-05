@@ -1,6 +1,6 @@
 ---
 name: test-audit
-description: How to audit an existing test suite and cut the tests that add nothing, proving with mutation testing that the cut loses no protection. Covers the baseline numbers, sorting tests by test-design's waste list, the mutation check, merging copies into tables, skipped tests and the report. Use when a suite feels bloated or before trimming tests, alongside test-design and the language's testing skill.
+description: How to audit an existing test suite and cut the tests that add nothing, proving with mutation testing that the cut loses no protection. Covers the baseline numbers, sorting tests by test-design's waste list, the mutation check, merging copies into tables, skipped tests and the report. Use when a suite holds tests that seem to add nothing, or before trimming tests, alongside test-design and the language's testing skill.
 ---
 
 # Test audit
@@ -33,13 +33,16 @@ asked why a rule exists.
    and the mutation run's faults caught, missed and timed out. Note
    tests that fail before any change and leave them out of every run.
 2. **Sort the suite.** Go through each test file with test-design's
-   list of tests that add nothing, and mark each candidate with its
-   kind. Tests with the same coverage as another are a hint to look
-   closer, never a verdict.
-3. **Check the cut.** Run the mutation tool with every candidate left
-   out. If it catches fewer faults than the baseline, find which left-out
-   tests catch the lost ones (the kill map), and keep the fewest that
-   cover them all. Repeat until the count matches the baseline.
+   list of tests that add nothing, and give every test a verdict with
+   a one-line reason: keep, merge (into a table) or delete. A test that
+   guards a decision the developer made is keep from the start. Tests
+   with the same coverage as another are a hint to look closer, never
+   a verdict.
+3. **Check the cut.** Run the mutation tool with every merge and
+   delete candidate left out. If it catches fewer faults than the
+   baseline, find which left-out tests catch the lost ones (the kill
+   map), and turn the fewest that cover them all back to keep. Repeat
+   until the count matches the baseline.
 4. **Merge copies into tables.** A kept test that is one of several
    copies becomes a row of one table-driven test, and the copies go.
    Run the mutation check again.

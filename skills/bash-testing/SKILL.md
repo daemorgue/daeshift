@@ -81,7 +81,7 @@ three or more tests repeat the same setup.
 
 - `[ "${status}" -eq 1 ]` mid-test passes on macOS even when false. Use
   `assert_equal "${status}" 1`.
-- A loop over inputs inside a test is logic (test-design). Write one
-  test per path instead.
+- A loop over inputs inside a test is logic (test-design). bats has no
+  table feature, so write one test per partition instead.
 - Testing the script's helper functions one by one couples tests to its
   structure. Test what the script does.

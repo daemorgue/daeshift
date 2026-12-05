@@ -86,11 +86,11 @@ mutant switched on. mutmut reads the mutant's name from
       -p no:cacheprovider --tb=no -rf @/tmp/left-out.txt
 
 `@/tmp/left-out.txt` (pytest 8.2 or later) reads the node IDs, one per
-line, without the shell splitting them. Each `FAILED` line names a left-out test that catches that mutant.
-First run the same command without `MUTANT_UNDER_TEST`, and drop any
-test that fails then. Keep the fewest tests that catch every lost
-mutant: repeatedly keep the test that catches the most still
-uncaught.
+line, without the shell splitting them. Each `FAILED` line names a
+left-out test that catches that mutant. First run the same command
+without `MUTANT_UNDER_TEST`, and drop any test that fails then. Keep
+the fewest tests that catch every lost mutant: repeatedly keep the
+test that catches the most still uncaught.
 
 ## Tables
 

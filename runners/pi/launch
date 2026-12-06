@@ -33,6 +33,7 @@ check_dependencies() {
 }
 
 main() {
+  local board_note
   local code_dir
   local extension
   local pi_options
@@ -56,8 +57,16 @@ main() {
   code_dir="$1"
 
   check_dependencies || exit 1
+  if [[ -n "${DAESHIFT_BOARD_URL:-}" ]]; then
+    board_note="This project's task board is at ${DAESHIFT_BOARD_URL}."
+    board_note+=" Link a task as ${DAESHIFT_BOARD_URL}/tasks/<ID>."
+  else
+    board_note="This project has no task board on this machine."
+    board_note+=" Name a task by its ID, without a link."
+  fi
   pi_options=(
     --append-system-prompt "${code_dir}/instructions.md"
+    --append-system-prompt "${board_note}"
     --prompt-template "${code_dir}/prompts"
     --skill "${code_dir}/skills"
   )
@@ -82,6 +91,10 @@ DESCRIPTION
 OPTIONS
     -h, --help       Display this help message
     -q, --quiet      Show only warnings and errors
+
+ENVIRONMENT
+    DAESHIFT_BOARD_URL   The project's board address, told to pi; when
+                         unset, pi is told the project has no board
 EOF
   exit "$1"
 }

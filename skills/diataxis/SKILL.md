@@ -39,7 +39,7 @@ and this skill alone.
 
 - Reference: only each wiki level's `README.md` in the project repo's
   `wiki/`, shaped like the C4 map in `maps/<repo>/`. It is the one
-  copy; a website may publish it for people. A code repo holds no
+  copy; the org website may publish it for people. A code repo holds no
   reference pages, written or generated; its tools keep their
   `--help`.
 - Explanation: the code repo's `docs/explanation/`, for people.
@@ -58,7 +58,7 @@ that answers differently to the page of its kind, and link to it. If
 that page does not exist, write it when a reader needs it; otherwise
 cut the passage. A reference page that starts explaining "why" moves
 that passage to the code repo's `docs/explanation/`; a how-to guide
-that starts describing every option gets a link to the reference.
+that starts describing every option points to `--help` instead.
 
 ## Gotchas
 

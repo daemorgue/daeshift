@@ -79,11 +79,11 @@ task In Progress and where it stands, and the next task.
   repositories is one task per repository.
 - **Reference has one copy.** Reference (each part's contract, which
   binds) lives only in the project repository's wiki and is updated in
-  the same task as the change; a website may publish it for people. A
-  code repository holds no reference pages, written or generated, and
-  its tools keep their `--help`. What else people read lives in the
-  code repository and changes in the same pull request as the code:
-  `README.md`, and `docs/tutorials/`, `docs/how-to/` and
+  the same task as the change; the org website may publish it for
+  people. A code repository holds no reference pages, written or
+  generated, and its tools keep their `--help`. What else people read
+  lives in the code repository and changes in the same pull request as
+  the code: `README.md`, and `docs/tutorials/`, `docs/how-to/` and
   `docs/explanation/`. The diataxis skill says which kind a page is.
 - **Pin what you depend on.** Reference a GitHub Action by its full
   commit SHA with the version in a comment, as in

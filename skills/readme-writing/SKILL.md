@@ -11,8 +11,8 @@ the project is, and get the reader running. In Diátaxis terms it is a
 how-to guide, opened by a short orientation. Approachable and concise
 come before complete. Everything else lives in the repo's `docs/`
 folder or in `--help`, and the README links there. Reference has one
-copy, in the project repo's wiki; the README never repeats it. The template is
-`references/templates/README.md`. Read `references/sources.md` only
+copy, in the project repo's wiki; the README never repeats it. The
+template is `references/templates/README.md`. Read `references/sources.md` only
 when asked why. If style-user-documentation is not installed yet, say
 so and follow this skill alone.
 
@@ -58,7 +58,7 @@ and the badge row may carry it.
 
 | Content | Where it goes |
 |---|---|
-| Every option, flag, configuration key, exit status and output format | `--help`, and the project wiki's reference (never a page in the code repo) |
+| Every option, flag, configuration key, exit status and output format | `--help`; the reference itself stays in the project wiki, which the README never links to |
 | Writing a configuration, with examples | `docs/how-to/` |
 | Features in depth, design, history, internals | `docs/explanation/` |
 | Other platforms, installing from source, upgrades | `docs/how-to/` |

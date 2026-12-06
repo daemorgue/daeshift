@@ -33,8 +33,7 @@ this skill alone.
 - **Show the idea:** one diagram where it helps, followed by a sentence
   saying what it shows.
 - **Stay bounded.** No steps to follow and no list of every option.
-  Link to the how-to guide in `docs/how-to/`, or say where the
-  reference is (`--help`, generated docs).
+  Link to the how-to guide in `docs/how-to/`, or point to `--help`.
 
 ## Page outline
 
@@ -45,8 +44,8 @@ Start from `references/templates/explanation.md`.
 3. How it fits together, with a diagram.
 4. Why it is this way: decisions and alternatives.
 5. Limits and open questions.
-6. Related: links to the how-to guides in `docs/how-to/` and to where
-   the reference is (`--help`, generated docs).
+6. Related: links to the how-to guides in `docs/how-to/`, and
+   `--help` for every option.
 
 ## Gotchas
 

@@ -77,14 +77,14 @@ task In Progress and where it stands, and the next task.
   the code repository it changes, or `_project` for the project
   repository itself and work outside any repository. Work across
   repositories is one task per repository.
-- **Documentation has two readers.** Reference for agents (each part's
-  contract, which binds) lives in the project repository's wiki and is
-  updated in the same task as the change. Everything people read lives
-  in the code repository and changes in the same pull request as the
-  code: `README.md`, and `docs/tutorials/`, `docs/how-to/` and
-  `docs/explanation/`. People's reference comes from `--help` and docs
-  generated from the code. The diataxis skill says which kind a page
-  is.
+- **Reference has one copy.** Reference (each part's contract, which
+  binds) lives only in the project repository's wiki and is updated in
+  the same task as the change; a website may publish it for people. A
+  code repository holds no reference pages, written or generated, and
+  its tools keep their `--help`. What else people read lives in the
+  code repository and changes in the same pull request as the code:
+  `README.md`, and `docs/tutorials/`, `docs/how-to/` and
+  `docs/explanation/`. The diataxis skill says which kind a page is.
 - **Pin what you depend on.** Reference a GitHub Action by its full
   commit SHA with the version in a comment, as in
   `uses: owner/action@<sha> # v1.2.3`. Pin packages to an exact version

@@ -37,10 +37,11 @@ and this skill alone.
 
 ## Where each kind lives
 
-- Reference for agents: each wiki level's `README.md` in the project
-  repo's `wiki/`, shaped like the C4 map in `maps/<repo>/`.
-  People's reference comes from `--help` and docs generated from the
-  code.
+- Reference: only each wiki level's `README.md` in the project repo's
+  `wiki/`, shaped like the C4 map in `maps/<repo>/`. It is the one
+  copy; a website may publish it for people. A code repo holds no
+  reference pages, written or generated; its tools keep their
+  `--help`.
 - Explanation: the code repo's `docs/explanation/`, for people.
 - How-to guides: the code repo's `docs/how-to/`, and its `README.md`,
   which is a short quickstart shaped by readme-writing.

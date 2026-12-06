@@ -128,7 +128,9 @@ The cold-start report may list several tasks, but asks about one.
   in the reply.
 - **In every body:** draw visuals as plain text without code fences. A
   before and after shows only a change the task already proposes.
-  Link the task on the board as `http://127.0.0.1:4748/tasks/<ID>`.
+  Link the task on the board at the address the session start gives,
+  as `<address>/tasks/<ID>`. When it says the project has no board,
+  name the task by its ID alone.
 - **When a PR is open:** summarize what the reviewer found and what was
   done about it. In a story message, the review chapter and its
   summary do this.

@@ -3,7 +3,7 @@
 # Tests for bin/daeshift. Each test gets its own home folder holding a
 # DAESHIFT_HOME with two projects, a config naming pi and the yq found on
 # PATH as its pinned yq, and a stand-in pi on PATH that records the folder
-# it started in and its arguments. The yq on PATH must be mikefarah's, as
+# it started in and its arguments, one per line. The yq on PATH must be mikefarah's, as
 # CI's pinned tools provide.
 
 # Fails the test when the text does not contain the expected part.
@@ -91,6 +91,15 @@ setup() {
   assert_contains "${output}" "yq is missing or cannot be run."
 }
 
+@test "daeshift --project gives pi the project's board address" {
+  printf '%s\n' "runner: pi" "projects:" "  tired-labs:" "    board: 6420" \
+    > "${DAESHIFT_HOME}/local/config.yaml"
+  run "${daeshift}" --project tired-labs
+  assert_equal "${status}" 0
+  assert_contains "$(cat "${HOME}/pi-call")" \
+    "Link a task as http://127.0.0.1:6420/tasks/<ID>."
+}
+
 @test "daeshift --project starts pi in the project with daeshift's parts" {
   run "${daeshift}" --project daemorgue
   assert_equal "${status}" 0
@@ -99,6 +108,15 @@ setup() {
   assert_contains "$(cat "${HOME}/pi-call")" "${code_dir}/instructions.md"
   assert_contains "$(cat "${HOME}/pi-call")" "${code_dir}/skills"
   assert_contains "$(cat "${HOME}/pi-call")" "${code_dir}/prompts"
+}
+
+@test "daeshift --project tells pi when the project has no board" {
+  export DAESHIFT_BOARD_URL="http://127.0.0.1:6420"
+  run "${daeshift}" --project daemorgue
+  assert_equal "${status}" 0
+  assert_contains "$(cat "${HOME}/pi-call")" \
+    "This project has no task board on this machine."
+  assert_equal "$(grep -c 6420 "${HOME}/pi-call")" 0
 }
 
 @test "daeshift does not run a command written in the config" {

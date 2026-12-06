@@ -9,8 +9,10 @@ A README is the front door. Most visitors scan it for a minute and
 decide whether to try the project, so it does two things only: say what
 the project is, and get the reader running. In Diátaxis terms it is a
 how-to guide, opened by a short orientation. Approachable and concise
-come before complete. Everything else lives in the wiki, in `--help` or
-in the package docs, and the README links there. The template is
+come before complete. Everything else lives in the repo's `docs/`
+folder, in `--help` or in generated API docs, and the README links
+there. The project repo's wiki is reference for agents, not for
+readers of the README. The template is
 `references/templates/README.md`. Read `references/sources.md` only
 when asked why. If style-user-documentation is not installed yet, say
 so and follow this skill alone.
@@ -29,14 +31,16 @@ In this order, with these headings:
 4. **How to install:** the basic case only, as one block of commands
    the reader can copy, introduced by one line such as "Open a
    terminal and run the following:". Write commands without a prompt
-   sign such as `$`, so they paste as they are. Link to the wiki for other
-   platforms, caveats and installing from source.
+   sign such as `$`, so they paste as they are. Link to a guide in
+   `docs/how-to/` for other platforms, caveats and installing from
+   source.
 5. **Usage:** one to three real examples of the commands or code a
    reader runs first, each with a line saying what it does. Then one
    line saying where the full options are, such as "Run `tool --help`
    for every option."
-6. **Links:** a short list: the documentation (the project wiki), the
-   source, and where to report a problem.
+6. **Links:** a short list: the documentation (the repo's `docs/`, or
+   the website it is published to), the source, and where to report a
+   problem.
 
 No License section: GitHub shows the `LICENSE` file beside the README,
 and the badge row may carry it.
@@ -55,11 +59,12 @@ and the badge row may carry it.
 
 | Content | Where it goes |
 |---|---|
-| Every option, flag and configuration key | `--help`, and the wiki's reference page |
-| Exit statuses, output formats, contracts | the wiki's reference page |
-| Features in depth, design, history, internals | the wiki's explanation page |
-| Other platforms, installing from source, upgrades | a wiki how-to page |
-| Writing plugins or custom rules, contributing | `CONTRIBUTING.md` or a wiki how-to page |
+| Every option, flag and configuration key | `--help` and generated API docs; a page in `docs/` only when they cannot hold it |
+| Exit statuses, output formats | `--help`, or a page in `docs/` |
+| Features in depth, design, history, internals | `docs/explanation/` |
+| Other platforms, installing from source, upgrades | `docs/how-to/` |
+| Learning the tool step by step | `docs/tutorials/` |
+| Writing plugins or custom rules, contributing | `docs/how-to/` or `CONTRIBUTING.md` |
 
 When rewriting a README, move each passage to its place before cutting
 it, and check that every link in the README opens. If the page a

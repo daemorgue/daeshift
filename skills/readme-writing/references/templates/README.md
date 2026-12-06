@@ -20,7 +20,7 @@ toolname --version
 ```
 
 Other platforms and installing from source: see the
-[install guide](https://github.com/OWNER/toolname/wiki/install).
+[install guide](docs/how-to/install.md).
 
 ## Usage
 
@@ -40,6 +40,6 @@ Run `toolname --help` for every option.
 
 ## Links
 
-- [Documentation](https://github.com/OWNER/toolname/wiki)
+- [Documentation](docs/)
 - [Source](https://github.com/OWNER/toolname)
 - [Report a problem](https://github.com/OWNER/toolname/issues)

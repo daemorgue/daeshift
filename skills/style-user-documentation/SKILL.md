@@ -1,6 +1,6 @@
 ---
 name: style-user-documentation
-description: The user-documentation style - friendly, direct, second person, short sentences - for how-to guides, tutorials, explanation pages and a code repo's README (a how-to guide; wiki README.md pages are reference and use style-technical-writing). Covers voice, person, tone, sentences, paragraphs and word choice. Use when writing or reviewing any of those, after the diataxis skill picks the kind.
+description: The user-documentation style - friendly, direct, second person, short sentences - for how-to guides, tutorials, explanation pages and a code repo's README (a how-to guide shaped by readme-writing; wiki README.md pages are reference and use style-technical-writing). Covers voice, person, tone, sentences, paragraphs and word choice. Use when writing or reviewing any of those, after the diataxis skill picks the kind.
 ---
 
 # Style: user documentation

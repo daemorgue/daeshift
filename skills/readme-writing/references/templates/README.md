@@ -15,32 +15,31 @@ hand, in a pre-commit hook or in CI.
 Open a terminal and run the following:
 
 ```
-$ pip install toolname
-$ toolname --version
+pip install toolname
+toolname --version
 ```
 
 Other platforms and installing from source: see the
-[install guide](https://github.com/OWNER/project/wiki/install).
+[install guide](https://github.com/OWNER/toolname/wiki/install).
 
 ## Usage
 
 Check one document against a schema:
 
 ```
-$ toolname --markdown-schema schema.yaml README.md
-README.md:12:1: [schema.section] missing section "Usage"
+toolname --markdown-schema schema.yaml README.md
 ```
 
 Check every document in a folder with your lint rules:
 
 ```
-$ toolname --rules rules.yaml docs/*.md
+toolname --rules rules.yaml docs/*.md
 ```
 
 Run `toolname --help` for every option.
 
 ## Links
 
-- [Documentation](https://github.com/OWNER/project/wiki)
+- [Documentation](https://github.com/OWNER/toolname/wiki)
 - [Source](https://github.com/OWNER/toolname)
 - [Report a problem](https://github.com/OWNER/toolname/issues)

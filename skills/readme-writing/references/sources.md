@@ -6,10 +6,11 @@ and tired-labs/tiredize's README as the counterexample.
 
 ## The shape
 
-- mjwhitta's READMEs, the model the developer chose: most use the
-  headings "What is this?", "How to install", "Usage" and "Links", in
-  that order. The median README is 63 lines, with its first command at
-  line 15. 33 open the install section with "Open a terminal and run
+- mjwhitta's READMEs, the model the developer chose: 29 of 71 use
+  exactly the headings "What is this?", "How to install", "Usage" and
+  "Links" in that order, and 40 to 44 have each of them. Of the 67 with
+  10 lines or more, the median is 63 lines, with its first code block
+  at line 15. 33 open the install section with "Open a terminal and run
   the following:". 13 point to `-h` or `--help` for the full options.
   None has a License section; 32 show a license badge and 24 a CI
   badge.
@@ -34,7 +35,8 @@ and tired-labs/tiredize's README as the counterexample.
 ## The opener
 
 The "about 50 words" comes from mjwhitta's 40 "What is this?"
-sections: median 23 words in two sentences, three quarters under 47
+sections, counted without their bullet lists: median 23 words in two
+sentences, three quarters under 47
 words. The longest, mspac at 146 words, adds a warning the reader needs
 before installing, hence the one allowed second paragraph.
 

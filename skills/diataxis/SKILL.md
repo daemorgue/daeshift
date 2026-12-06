@@ -41,8 +41,8 @@ and this skill alone.
   `wiki/`, not a code repo's README), shaped like the C4 map in
   `maps/<repo>/`.
 - Explanation: `explanation.md` beside the reference it explains.
-- How-to guides: a code repo's `README.md`, a short quickstart shaped
-  by readme-writing, and the project wiki's `how-to/` pages.
+- How-to guides: the project wiki's `how-to/` pages, and a code repo's
+  `README.md`, which is a short quickstart shaped by readme-writing.
 - Tutorials: the project wiki's `tutorials/` pages.
 
 ## Splitting a mixed page

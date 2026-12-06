@@ -24,11 +24,12 @@ In this order, with these headings:
    release version. Nothing decorative.
 3. **What is this?** One short paragraph, about 50 words: what the
    project is and why someone would use it. Add a second short
-   paragraph only for something the reader must know before
-   installing, such as a risk or an idea the tool depends on.
+   paragraph, two or three lines, only for something the reader must
+   know before installing, such as a risk.
 4. **How to install:** the basic case only, as one block of commands
    the reader can copy, introduced by one line such as "Open a
-   terminal and run the following:". Link to the wiki for other
+   terminal and run the following:". Write commands without a prompt
+   sign such as `$`, so they paste as they are. Link to the wiki for other
    platforms, caveats and installing from source.
 5. **Usage:** one to three real examples of the commands or code a
    reader runs first, each with a line saying what it does. Then one
@@ -43,6 +44,7 @@ and the badge row may carry it.
 ## Limits
 
 - The first command a reader can copy comes within the first 20 lines.
+  This limit wins over the opener: shorten What is this? to keep it.
 - The whole README is about 100 lines. More than 120 needs the
   developer's approval.
 - No tables of options, configuration keys, rules or exit statuses.
@@ -60,7 +62,10 @@ and the badge row may carry it.
 | Writing plugins or custom rules, contributing | `CONTRIBUTING.md` or a wiki how-to page |
 
 When rewriting a README, move each passage to its place before cutting
-it, and check that every link in the README opens.
+it, and check that every link in the README opens. If the page a
+passage belongs on does not exist yet, write that page first, or keep
+the passage out of the README until it does. A README never links to
+a page that is not there.
 
 ## Gotchas
 

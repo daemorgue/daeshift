@@ -69,7 +69,35 @@ task In Progress and where it stands, and the next task.
   work outside a task, only in the project repository, uses
   `[Board] <part>: <summary>`, such as `[Board] Tasks: Add TASK-29`.
   Report any other commit to the developer as unlinked work when you
-  see it.
+  see it. A code repository's branch for a task is named
+  `tasks/<id>-<slug>`, such as `tasks/task-19-commit-format`: the task
+  ID in lowercase and a few words from its title.
+- **Each task names its repository.** A task's `project` field names
+  the code repository it changes, or `_project` for the project
+  repository itself and work outside any repository. Work across
+  repositories is one task per repository.
+- **Documentation has two readers.** Reference for agents (each part's
+  contract, which binds) lives in the project repository's wiki and is
+  updated in the same task as the change. Everything people read lives
+  in the code repository and changes in the same pull request as the
+  code: `README.md`, and `docs/tutorials/`, `docs/how-to/` and
+  `docs/explanation/`. People's reference comes from `--help` and docs
+  generated from the code. The diataxis skill says which kind a page
+  is.
+- **Pin what you depend on.** Reference a GitHub Action by its full
+  commit SHA with the version in a comment, as in
+  `uses: owner/action@<sha> # v1.2.3`. Pin packages to an exact version
+  or hash wherever the ecosystem allows. Turn on Dependabot in every
+  repository where it supports the ecosystem, so pins stay current.
+- **Skills follow the Agent Skills specification** (agentskills.io):
+  a skill a project adds holds one topic, with a `SKILL.md` whose
+  frontmatter has a `name` matching its folder and a `description`.
+- **Rules for every project.** A project's board records only that
+  project's decisions. A choice meant for every daeshift project is a
+  change to daeshift itself (its instructions, skills or project
+  template), shipped in the same task as the decision. Cite such a rule
+  by what it says, never by a decision number from another project's
+  board.
 - **Write for a person.** Titles, pull request descriptions, messages
   to the developer, error messages and READMEs are read by people.
   Lead with what changes for the reader, in plain words an engineer

@@ -1,6 +1,6 @@
 ---
 name: reference-writing
-description: How to write a reference page (Diátaxis) that describes a part of a system exactly, so a reader can look up what it is, what it guarantees and how to use it. Use when writing or reviewing a wiki README.md or any other reference page, alongside style-technical-writing.
+description: How to write a reference page (Diátaxis) that describes a part of a system exactly, so a reader can look up what it is, what it guarantees and how to use it. Use when writing or reviewing a project wiki's README.md pages, the reference agents work from, alongside style-technical-writing.
 ---
 
 # Writing reference
@@ -15,7 +15,8 @@ is not installed yet, say so and follow this skill alone.
 - **Stick to description.** State what the part is, how it behaves and
   how it is used. No teaching and no steps toward a goal. A short clause
   giving a reason is fine; longer reasoning, history or opinion goes in
-  the part's `explanation.md`, and tasks go in a how-to guide.
+  the code repo's `docs/explanation/`, and tasks go in its
+  `docs/how-to/`.
 - **Detailed enough to rebuild it.** An agent given only this page,
   plus the pages above it that it links to, must be able to build a part that behaves identically at the user's end,
   in any language. Specify everything that crosses a boundary: inputs
@@ -24,7 +25,8 @@ is not installed yet, say so and follow this skill alone.
   (names, parameters, results, errors), and how processes call each
   other (arguments, call order, results). Leave out internal code. The
   call syntax for one language (a Python import, say) goes in a how-to
-  guide. The contract binds (decision-17; see the first gotcha).
+  guide. The contract binds: agents treat it as the source of truth for
+  how the part must behave (see the first gotcha).
 - **Self-contained.** The wiki may be published without the rest of
   its repository, so never link to a file outside `wiki/`. Name a test
   or a file as text when the reader needs it. Links to public web pages
@@ -44,8 +46,9 @@ is not installed yet, say so and follow this skill alone.
 - **One rule, one page.** A container page states what holds at the
   container's boundary and links down; a component page states its
   own mechanics and links up for a container rule it relies on. Never
-  state one rule on both. A component has an `explanation.md` only when
-  it needs background its container's page does not give.
+  state one rule on both. Background and reasons belong in the code
+  repo's `docs/explanation/`, for people; name that page as text when
+  an agent needs it, since the wiki links nowhere outside `wiki/`.
 - **Same sections, same order, every time,** so a reader knows where to
   look:
 

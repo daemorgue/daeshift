@@ -1,6 +1,7 @@
 # <Container Title>
 
-<One sentence: what the container does.> [About <topic>](./explanation.md)
+<One sentence: what the container does.>
+Background for people: the code repo's `docs/explanation/<topic>.md`.
 gives the background.
 
 ```mermaid

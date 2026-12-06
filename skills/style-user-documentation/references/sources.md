@@ -34,7 +34,8 @@ Checked on their pages on 2026-11-11.
   knowledge file.
 - This style serves how-to guides, tutorials, explanation and a code
   repo's README; reference (including wiki README.md pages) and
-  specifications use style-technical-writing (decision-16).
+  specifications use style-technical-writing (decision-16 on the daemorgue
+  board).
 - Not yet checked against Google: rules.md's rules for units, dates,
   times, exclamation marks and "~" for approximate values follow
   bedford as written. A review on 2026-11-11 flagged them as possible

@@ -1,6 +1,7 @@
 # <System name>
 
-<One sentence: what the system is.> [About <system name>](./explanation.md)
+<One sentence: what the system is.>
+Background for people: the code repo's `docs/explanation/<topic>.md`.
 explains why it exists.
 
 ```mermaid

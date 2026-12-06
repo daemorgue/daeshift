@@ -37,23 +37,28 @@ and this skill alone.
 
 ## Where each kind lives
 
-- Reference: each wiki level's `README.md` (in the project repo's
-  `wiki/`, not a code repo's README), shaped like the C4 map in
+- Reference for agents: each wiki level's `README.md` in the project
+  repo's `wiki/`, shaped like the C4 map in
   `maps/<repo>/`.
-- Explanation: `explanation.md` beside the reference it explains.
-- How-to guides: the project wiki's `how-to/` pages, and a code repo's
-  `README.md`, which is a short quickstart shaped by readme-writing.
-- Tutorials: the project wiki's `tutorials/` pages.
+  People's reference comes from `--help` and docs generated from the
+  code.
+- Explanation: the code repo's `docs/explanation/`, for people.
+- How-to guides: the code repo's `docs/how-to/`, and its `README.md`,
+  which is a short quickstart shaped by readme-writing.
+- Tutorials: the code repo's `docs/tutorials/`.
+
+The project repo is for the agents that develop the code; the code repo
+holds everything people read, changed in the same pull request as the
+code.
 
 ## Splitting a mixed page
 
 Run the compass on each passage, not the whole page. Move each passage
 that answers differently to the page of its kind, and link to it. If
 that page does not exist, write it when a reader needs it; otherwise
-cut the passage. A
-reference page that starts explaining "why" gets a link to its
-`explanation.md`; a how-to guide that starts describing every option
-gets a link to the reference.
+cut the passage. A reference page that starts explaining "why" moves
+that passage to the code repo's `docs/explanation/`; a how-to guide
+that starts describing every option gets a link to the reference.
 
 ## Gotchas
 

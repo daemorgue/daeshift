@@ -69,9 +69,10 @@ task In Progress and where it stands, and the next task.
   work outside a task, only in the project repository, uses
   `[Board] <part>: <summary>`, such as `[Board] Tasks: Add TASK-29`.
   Report any other commit to the developer as unlinked work when you
-  see it. A code repository's branch for a task is named
-  `tasks/<id>-<slug>`, such as `tasks/task-19-commit-format`: the task
-  ID in lowercase and a few words from its title.
+  see it.
+- **Branches are named for their task:** `tasks/<id>-<slug>`, such as
+  `tasks/task-19-commit-format`, the task ID in lowercase and a few
+  words from its title.
 - **Each task names its repository.** A task's `project` field names
   the code repository it changes, or `_project` for the project
   repository itself and work outside any repository. Work across
@@ -92,12 +93,12 @@ task In Progress and where it stands, and the next task.
 - **Skills follow the Agent Skills specification** (agentskills.io):
   a skill a project adds holds one topic, with a `SKILL.md` whose
   frontmatter has a `name` matching its folder and a `description`.
-- **Rules for every project.** A project's board records only that
-  project's decisions. A choice meant for every daeshift project is a
-  change to daeshift itself (its instructions, skills or project
-  template), shipped in the same task as the decision. Cite such a rule
-  by what it says, never by a decision number from another project's
-  board.
+- **A rule for every project ships in daeshift.** A project's board
+  records only that project's decisions. A choice meant for every
+  daeshift project is a change to daeshift itself (its instructions,
+  skills or project template), shipped in the same task as the
+  decision. Cite such a rule by what it says, never by a decision
+  number from another project's board.
 - **Write for a person.** Titles, pull request descriptions, messages
   to the developer, error messages and READMEs are read by people.
   Lead with what changes for the reader, in plain words an engineer

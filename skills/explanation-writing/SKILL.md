@@ -8,9 +8,9 @@ description: How to write an explanation page (Diátaxis) that helps a reader un
 Explanation is for a reader stepping back from work to understand. It
 answers "why" and "what else", and it is read, not consulted. It lives
 in the code repo's `docs/explanation/`, one page per topic, and is
-written for people. Read
-`references/sources.md` only when asked why. If style-user-documentation
-is not installed yet, say so and follow this skill alone.
+written for people. Read `references/sources.md` only when asked why.
+If style-user-documentation is not installed yet, say so and follow
+this skill alone.
 
 ## Rules
 
@@ -33,7 +33,8 @@ is not installed yet, say so and follow this skill alone.
 - **Show the idea:** one diagram where it helps, followed by a sentence
   saying what it shows.
 - **Stay bounded.** No steps to follow and no list of every option.
-  Link to the how-to guide or to the reference page instead.
+  Link to the how-to guide in `docs/how-to/`, or say where the
+  reference is (`--help`, generated docs).
 
 ## Page outline
 

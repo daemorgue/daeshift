@@ -38,8 +38,7 @@ and this skill alone.
 ## Where each kind lives
 
 - Reference for agents: each wiki level's `README.md` in the project
-  repo's `wiki/`, shaped like the C4 map in
-  `maps/<repo>/`.
+  repo's `wiki/`, shaped like the C4 map in `maps/<repo>/`.
   People's reference comes from `--help` and docs generated from the
   code.
 - Explanation: the code repo's `docs/explanation/`, for people.

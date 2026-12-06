@@ -72,7 +72,8 @@ is not installed yet, say so and follow this skill alone.
      planned). Then a sentence summarizing the counts, then a table with
      each element's status and a link to its page.
 
-  No "Decisions" section: reasons belong in the explanation page.
+  No "Decisions" section: reasons belong in the code repo's
+  `docs/explanation/`.
 
   Leave out a section with nothing to say.
 - **State facts plainly:** "`--project NAME` starts the runner in
@@ -81,8 +82,7 @@ is not installed yet, say so and follow this skill alone.
 - **Give a short example** of usage where it shows a fact faster than
   a sentence; no walkthroughs.
 - **No task or decision IDs** anywhere on a reference page; the board
-  and the map track who builds what, and the explanation page cites
-  decisions.
+  and the map track who builds what, and the decisions say why.
 - **Planned parts** get one line: what they will do.
 
 ## Gotchas

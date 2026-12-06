@@ -1,8 +1,7 @@
 # <System name>
 
-<One sentence: what the system is.>
-Background for people: the code repo's `docs/explanation/<topic>.md`.
-explains why it exists.
+<One sentence: what the system is.> Background for people is in
+the code repo's `docs/explanation/<topic>.md`.
 
 ```mermaid
 flowchart TB

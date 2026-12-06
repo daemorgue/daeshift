@@ -1,8 +1,7 @@
 # <Container Title>
 
-<One sentence: what the container does.>
-Background for people: the code repo's `docs/explanation/<topic>.md`.
-gives the background.
+<One sentence: what the container does.> Background for people is in
+the code repo's `docs/explanation/<topic>.md`.
 
 ```mermaid
 sequenceDiagram

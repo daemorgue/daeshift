@@ -30,7 +30,7 @@
    `local/projects/`, then each code repo the project lists into its
    `repositories/` folder, and sets each clone up: git ignores the
    files agent tools write there, and a `groma` link points to the
-   repo's map. `--name` sets the project's name; without it, the name
+   repo's map. `--name` sets the project's name. Without it, the name
    comes from the URL:
 
    ```
@@ -46,7 +46,7 @@
 
    `daeshift --project` starts the agent tool named by `runner:` in
    `~/.daeshift/local/config.yaml` (only `pi` so far), in the
-   project's folder, with daeshift's instructions, skills and prompts.
+   project's folder, with daeshift's instructions, skills, and prompts.
 
 You can set `DAESHIFT_HOME` to keep `local/` somewhere other than
 `~/.daeshift`, but daeshift's git hooks then don't run, because they

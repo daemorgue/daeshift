@@ -2,7 +2,7 @@
 
 1. Make the project repo. `--new-project` creates it in
    `~/.daeshift/local/projects/`, with an empty board, the Definition
-   of Done, a wiki start page, the next-task command and the git hook
+   of Done, a wiki start page, the next-task command, and the git hook
    settings. It commits once and doesn't touch the network:
 
    ```

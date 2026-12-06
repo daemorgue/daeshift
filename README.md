@@ -5,11 +5,10 @@
 
 ## What is this?
 
-daeshift sets up a machine for agent-assisted development. It installs
-pinned tools, keeps each project's task board, notes and architecture
-maps in a project repo, and starts [pi] agent sessions that follow the
-same instructions, skills and commit checks in every project. It is
-in early development.
+daeshift sets up a machine for agent-assisted development. It keeps
+each project's board, notes, and maps in a project repo. It starts [pi]
+agent sessions with the same instructions, skills, and commit checks
+everywhere. It is in early development.
 
 ## How to install
 
@@ -27,10 +26,11 @@ has every step.
 
 ## Usage
 
-Add a project, which clones its project repo and code repos:
+Add a project, which clones its project repo and code repos. No
+project yet? [Create one](docs/how-to/create-a-project.md) first.
 
 ```
-daeshift --add-project git@github.com:you/project.git
+daeshift --add-project git@github.com:you/project-context.git --name project
 ```
 
 Start an agent session in it:

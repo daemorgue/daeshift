@@ -16,14 +16,14 @@ LaunchAgent on macOS.
    ```
 
 2. Run the installer. It checks each project and repo, lists the
-   services to set up, update or remove, and asks first:
+   services to set up, update, or remove, and asks first:
 
    ```
    daeshift --install
    ```
 
 3. On Linux, to keep the services running after you log out, run the
-   `sudo loginctl enable-linger` command it prints; daeshift never runs
+   `sudo loginctl enable-linger` command it prints. daeshift never runs
    sudo itself. On macOS, the services start when you log in and stop
    when you log out.
 

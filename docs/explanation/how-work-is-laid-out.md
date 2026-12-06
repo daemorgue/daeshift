@@ -3,8 +3,8 @@
 ## Projects and code repos
 
 Each project is a git repo of its own, the project repo. It holds the
-project's board, its notes for agents and its architecture maps, and
-lists its code repos. The code repos are cloned inside it:
+project's board, its notes for agents, and its architecture maps, and
+it lists its code repos. The code repos are cloned inside it:
 
 ```
 ~/.daeshift/local/projects/

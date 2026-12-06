@@ -77,7 +77,9 @@ task In Progress and where it stands, and the next task.
   matters. Leave out task-internal labels and agent jargon, and show a
   format by a real example. A commit message or a pull request follows
   the commit-messages skill: what changes for the reader, why, how to
-  see it, the risk, then the list of changes.
+  see it, the risk, then the list of changes. A code repository's
+  README follows the readme-writing skill: what the project is and how
+  to get it running, with everything else linked elsewhere.
 
 ## How to write to the developer
 

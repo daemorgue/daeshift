@@ -86,13 +86,15 @@ Usage: launch [OPTIONS] DAESHIFT_DIR
 
 DESCRIPTION
     Start pi in the current folder with the instructions, skills,
-    prompts and pi extensions from DAESHIFT_DIR, and a line naming
-    the project's board address from DAESHIFT_BOARD_URL, or saying
-    there is no board when it is unset.
+    prompts and pi extensions from DAESHIFT_DIR.
 
 OPTIONS
     -h, --help       Display this help message
     -q, --quiet      Show only warnings and errors
+
+ENVIRONMENT
+    DAESHIFT_BOARD_URL   The project's board address, told to pi; when
+                         unset, pi is told the project has no board
 EOF
   exit "$1"
 }

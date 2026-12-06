@@ -188,6 +188,8 @@ main() {
 read_board_url() {
   local port
 
+  # read_runner has already read this file, so a failure here only
+  # means no board.
   port="$(PROJECT="$2" "$3" '.projects[strenv(PROJECT)].board // ""' \
     "$1")" || return 0
   if [[ "${port}" =~ ${PORT_PATTERN} ]] && (( port >= 1024 \

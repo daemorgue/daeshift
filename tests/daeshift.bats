@@ -2,9 +2,9 @@
 
 # Tests for bin/daeshift. Each test gets its own home folder holding a
 # DAESHIFT_HOME with two projects, a config naming pi and the yq found on
-# PATH as its pinned yq, and a stand-in pi on PATH that records the folder
-# it started in and its arguments, one per line. The yq on PATH must be mikefarah's, as
-# CI's pinned tools provide.
+# PATH as its pinned yq, and a stand-in pi on PATH that records the
+# folder it started in and its arguments, one per line. The yq on PATH
+# must be mikefarah's, as CI's pinned tools provide.
 
 # Fails the test when the text does not contain the expected part.
 assert_contains() {

@@ -179,9 +179,9 @@ keep them running after you log out, run the `sudo loginctl
 enable-linger` command it prints; daeshift never runs sudo itself. On
 macOS, the services start when you log in and stop when you log out.
 
-A session started with `daeshift <project>` links its tasks to that
-project's board port. A project with no board port gets task IDs
-without links.
+A session started with `daeshift --project <name>` links its tasks to
+that project's board address. A project with no board port gets task
+IDs without links.
 
 ## How to update
 

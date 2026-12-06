@@ -1,7 +1,7 @@
 # About <Topic>
 
 <One or two sentences: what this page helps the reader understand.> For
-the exact behavior, see the [<part> reference](./README.md).
+every option, run `<tool> --help`.
 
 ## <Outside technology> in five minutes
 
@@ -10,9 +10,9 @@ documentation. A diagram with a sentence saying what it shows.>
 
 ## <How it fits together / Why it looks the way it does>
 
-<Context and history. Each decision summarized in words, then cited:
-"(decision-N)". Alternatives weighed, with an opinion and its reason in
-the first person singular.>
+<Context and history. Each decision summarized in words, with no
+decision number. Alternatives weighed, with an opinion and its reason
+in the first person singular.>
 
 ## Limits
 
@@ -20,4 +20,4 @@ the first person singular.>
 
 ## Related
 
-- [<part> reference](./README.md)
+- [<How-to guide>](../how-to/<guide>.md)

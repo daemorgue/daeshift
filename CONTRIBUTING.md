@@ -86,10 +86,11 @@ manages, its git hooks check these rules when you commit.
 
 ## Opening a pull request
 
-Fill in the pull request template. It asks why the change is needed,
-what changed, how you tested it, and what you'd like a reviewer to look
-at. Write it for someone who hasn't followed your work. It's read on
-GitHub, so use ordinary Markdown and don't wrap lines by hand.
+Fill in the pull request template. It asks what the change does and
+why, and how you tested it, which is the one section you can't skip.
+There's also room for notes to the reviewer, such as anything you're
+unsure about. Write it for someone who hasn't followed your work. It's
+read on GitHub, so use ordinary Markdown and don't wrap lines by hand.
 
 Keep each pull request to one change, and to about 400 changed lines or
 fewer, so it can be reviewed properly. CI has to pass on Linux and

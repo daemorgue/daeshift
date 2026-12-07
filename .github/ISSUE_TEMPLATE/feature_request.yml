@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest something daeshift could do, or do better.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the problem or the situation, not the solution yet.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: How you'd like daeshift to handle it.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What have you tried instead?

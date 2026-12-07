@@ -25,16 +25,14 @@ body:
     id: release
     attributes:
       label: Which release are you on?
-      description: Run `git -C ~/.daeshift describe --tags`.
-      placeholder: v0.15.2
+      description: Run `git -C ~/.daeshift describe --tags`, or give the commit you're on if you're working from a clone.
+      placeholder: v0.15.2 or v0.15.2-3-g0a2d902
     validations:
       required: true
-  - type: dropdown
+  - type: input
     id: system
     attributes:
-      label: Which system?
-      options:
-        - Linux
-        - macOS
+      label: Which system and processor?
+      placeholder: macOS 26 on Apple silicon, or Ubuntu 24.04 on x86-64
     validations:
       required: true

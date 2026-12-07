@@ -17,4 +17,4 @@ body:
   - type: textarea
     id: alternatives
     attributes:
-      label: What have you tried instead?
+      label: What else have you considered?

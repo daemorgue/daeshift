@@ -1,0 +1,38 @@
+name: Bug report
+description: Something in daeshift doesn't work the way you expected.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: The command you ran and what it printed. Paste the output as it is.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it ourselves?
+      description: The steps to reproduce it, if they're different from the command above.
+  - type: input
+    id: release
+    attributes:
+      label: Which release are you on?
+      description: Run `git -C ~/.daeshift describe --tags`, or give the commit you're on if you're working from a clone.
+      placeholder: v0.15.2 or v0.15.2-3-g0a2d902
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Which system and processor?
+      placeholder: macOS 26 on Apple silicon, or Ubuntu 24.04 on x86-64
+    validations:
+      required: true
